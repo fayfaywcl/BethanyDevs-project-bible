@@ -1,16 +1,32 @@
-# React + Vite
+# Rooted Mobile
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Rooted is a native iOS and Android app built with Expo SDK 59, React Native, and TypeScript.
 
-Currently, two official plugins are available:
+## Run the app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Copy `.env.example` to `.env` and set `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
+2. Run `npm install` and `npm start`. If your phone cannot reach the computer over Wi-Fi, use `npm run start:tunnel`.
+3. Open the project in Expo Go or a development build. Use `npm run android` or `npm run ios` to open a platform target when its emulator/toolchain is available.
 
-## React Compiler
+Only the Supabase publishable key belongs in the client. Never put a service-role key in an Expo public environment variable.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Gamification implementation
 
-## Expanding the ESLint configuration
+- `src/types/gamification.ts` defines learning, reward, quest, and progress types.
+- `src/data/learning.ts` contains the two starter learning paths, achievements, and quests.
+- `src/services/gamification.ts` contains XP, level, timezone-aware date, streak, and AsyncStorage demo-persistence helpers.
+- `src/hooks/useGamification.ts` coordinates lesson completion, quest progress, and achievements.
+- `src/components/` contains native screens and reusable path, XP, streak, quest, badge, and celebration components.
+- `src/lib/supabase.ts` keeps the existing `learning_paths` connection and configures native Supabase auth persistence through AsyncStorage.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Gamification progress is currently demo data stored on the device under `rooted-gamification-demo-v1`. It is not a permanent or secure account ledger. Same lesson and quest rewards are idempotent in the demo ledger. Do not promote local values to trusted account progress.
+
+## Supabase integration still needed
+
+1. Confirm the `learning_paths` row fields (`id`, `title`, `description`, `level`, and `display_order`) and map remote lessons if lesson data already exists.
+2. Add authenticated activity, XP ledger, study-day, quest-claim, and achievement tables with row-level security.
+3. Add idempotent security-definer RPCs that validate activity and quest eligibility, choose XP amounts server-side, and write streak and achievement changes atomically.
+4. Connect RPCs to the signed-in Supabase Auth user and replace demo AsyncStorage progress with server-backed reads and writes.
+5. Decide the account timezone policy and optional streak-protection rules before enabling cross-device streaks.
+
+XP, streaks, badges, and rankings describe learning activity only. They do not describe a person's faith or spiritual maturity.

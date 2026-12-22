@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "Rooted",
+    "slug": "rooted",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.rooted.biblelearning"
+    },
+    "android": {
+      "package": "com.rooted.biblelearning",
+      "adaptiveIcon": {
+        "backgroundColor": "#F2F0E8"
+      }
+    }
+  }
+}

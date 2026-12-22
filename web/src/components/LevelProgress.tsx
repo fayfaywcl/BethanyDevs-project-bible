@@ -1,0 +1,8 @@
+import { StyleSheet, Text, View } from 'react-native'
+import { colors, shared } from '../theme'
+import { levelFor } from '../services/gamification'
+export function LevelProgress({ xp }: { xp: number }) {
+  const level = levelFor(xp)
+  return <View style={shared.card}><Text style={styles.label}>YOUR LEARNING PROGRESS</Text><View style={styles.row}><View style={styles.emblem}><Text style={styles.emblemText}>{String(level.level).padStart(2, '0')}</Text></View><View style={styles.copy}><Text style={styles.title}>Level {level.level}</Text><Text style={styles.sub}>Curious beginner</Text></View><Text style={styles.xp}>{level.inLevel}/{level.needed} XP</Text></View><View style={styles.track}><View style={[styles.fill, { width: `${level.progress}%` }]}/></View><Text style={styles.note}>{level.needed - level.inLevel} XP to level {level.level + 1}</Text></View>
+}
+const styles = StyleSheet.create({ label: { color: colors.muted, letterSpacing: 1.1, fontSize: 9, fontWeight: '700' }, row: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 13, marginBottom: 12 }, emblem: { width: 38, height: 38, borderRadius: 19, backgroundColor: '#E6E9DE', borderWidth: 1, borderColor: '#CED6C7', alignItems: 'center', justifyContent: 'center' }, emblemText: { color: colors.sage, fontSize: 13, fontWeight: '700' }, copy: { flex: 1 }, title: { color: colors.forest, fontSize: 14, fontWeight: '700' }, sub: { color: colors.muted, fontSize: 11, marginTop: 2 }, xp: { color: colors.sage, fontSize: 11, fontWeight: '600' }, track: { height: 6, borderRadius: 4, backgroundColor: '#E6E4DB', overflow: 'hidden' }, fill: { height: '100%', borderRadius: 4, backgroundColor: '#758A6A' }, note: { color: colors.muted, fontSize: 10, marginTop: 6, textAlign: 'right' } })

@@ -11,6 +11,15 @@ node_modules
 dist
 dist-ssr
 *.local
+.expo
+web-build
+dist-native*
+*.jks
+*.keystore
+*.p8
+*.p12
+*.mobileprovision
+*.orig.*
 
 # Editor directories and files
 .vscode/*
