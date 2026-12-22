@@ -11,4 +11,5 @@ https://www.figma.com/design/TUAXue1jD08kiVtFg3zWn2/BethanyDevs-project-bible?t=
 
 ## Superbase
 Project name : Rooted
+
 Password :BethanyDevsPB2026
