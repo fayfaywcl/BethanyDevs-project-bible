@@ -1,5 +1,8 @@
 # BethanyDevs-project-bible
 
+## Name of the App
+**Rooted**
+
 ## Figma link 
 (for design purpose)
 
